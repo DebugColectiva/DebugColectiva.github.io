@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teoría de cambio | Debug Colectiva</title>
+<meta name="description" content="La teoría de cambio de Debug Colectiva: del problema al impacto, con actividades, productos, resultados e indicadores.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="teoria-de-cambio.css">
+<script src="teoria-de-cambio.js" defer></script>
+<!-- Botón ES | EN: lógica compartida del sitio + textos en inglés de esta página -->
+<script src="../js/i18n.js" defer></script>
+<script src="teoria-de-cambio.i18n.js" defer></script>
+<noscript><style>.panel[hidden]{display:block}.panel{margin-bottom:40px}</style></noscript>
+</head>
+<body>
+
+<!-- ============ Íconos (no tocar) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-fork" viewBox="0 0 16 16"><circle cx="4" cy="3.2" r="1.6"/><circle cx="12" cy="3.2" r="1.6"/><circle cx="8" cy="12.8" r="1.6"/><path d="M4 4.8v.8c0 1.3 1 2.2 2.3 2.2h3.4C11 7.8 12 6.9 12 5.6v-.8M8 7.8v3.4"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 16 16"><circle cx="4.5" cy="3.2" r="1.7"/><circle cx="4.5" cy="12.8" r="1.7"/><circle cx="11.5" cy="5.4" r="1.7"/><path d="M4.5 4.9v6.2M11.5 7.1c0 2.3-1.7 3.1-6.2 3.5"/></symbol>
+  <symbol id="i-pr" viewBox="0 0 16 16"><circle cx="4" cy="3.2" r="1.7"/><circle cx="4" cy="12.8" r="1.7"/><circle cx="12" cy="12.8" r="1.7"/><path d="M4 4.9v6.2M12 11.1V6.3c0-1.1-.8-1.8-1.8-1.8H8.4M9.9 2.9 8.3 4.5l1.6 1.6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.3"/><path d="M6.6 5.5 10.9 8l-4.3 2.5z" fill="currentColor"/></symbol>
+  <symbol id="i-code" viewBox="0 0 16 16"><path d="m5.5 4-3.5 4 3.5 4M10.5 4 14 8l-3.5 4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 16 16"><path d="M3 2.8h8.4c.9 0 1.6.7 1.6 1.6v9H4.6c-.9 0-1.6-.7-1.6-1.6zM3 11.8c0-.9.7-1.6 1.6-1.6H13"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 16 16"><path d="M1.8 4.2c0-.7.5-1.2 1.2-1.2h3l1.5 1.7h5.5c.7 0 1.2.5 1.2 1.2v6.1c0 .7-.5 1.2-1.2 1.2H3c-.7 0-1.2-.5-1.2-1.2z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 16 16"><path d="M4 1.8h5l3 3v9.4H4zM9 1.8v3h3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.3"/><path d="m5.2 8.2 1.9 1.8 3.7-3.9"/></symbol>
+  <symbol id="i-circle" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.3"/></symbol>
+  <symbol id="i-commit" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.8"/><path d="M1.5 8h3.7M10.8 8h3.7"/></symbol>
+  <symbol id="i-issue" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.3"/><circle cx="8" cy="8" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 16 16"><path d="m6 4 4 4-4 4"/></symbol>
+  <symbol id="i-img" viewBox="0 0 16 16"><rect x="1.8" y="2.8" width="12.4" height="10.4" rx="1.6"/><circle cx="5.4" cy="6.2" r="1.2"/><path d="m2.4 12 3.6-3.4 2.6 2.4 2-1.8 3.4 2.8"/></symbol>
+</svg>
+
+<!-- ============ Barra principal ============ -->
+<header class="site-nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../index.html" aria-label="Debug Colectiva, ir a la página principal">
+      <img src="../img/DebugLogo_negro.png" alt="" width="819" height="599">
+    </a>
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="../index.html">Inicio</a>
+      <a href="../convocatorias.html">Convocatorias</a>
+    </nav>
+  </div>
+</header>
+<div class="stripe"></div>
+
+<!-- ============ Barra del repositorio ============ -->
+<div class="repo-bar">
+  <div class="wrap repo-in">
+    <span class="crumb">debug-colectiva / <strong>teoria-de-cambio</strong></span>
+    <span class="vis">Público</span>
+    <div class="stats">
+      <button class="sbtn" type="button" data-c="pink" data-goto="problema"><span><svg class="ic c" aria-hidden="true"><use href="#i-fork"/></svg>Fork</span><span>1</span></button>
+      <button class="sbtn" type="button" data-c="purple" data-goto="actividades"><span><svg class="ic c" aria-hidden="true"><use href="#i-branch"/></svg>Branches</span><span>7</span></button>
+      <button class="sbtn" type="button" data-c="blue" data-goto="resultados"><span><svg class="ic c" aria-hidden="true"><use href="#i-pr"/></svg>Pull requests</span><span>11</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Encabezado ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Teoría de cambio de Debug Colectiva</h1>
+      <p class="lead">Un problema es un <code>fork</code>. Una actividad es una <code>branch</code>. Un resultado es un <code>pull request</code> que se integra a <code>main</code> cuando los datos lo respaldan.</p>
+    </div>
+    <!-- IMAGEN 1 · Portada -->
+    <figure class="slot" style="--ratio:1672/941">
+      <img src="img/toc-portada.jpg" alt="Participantes y mentoras de Debug Colectiva trabajando juntas" width="1672" height="941" loading="eager">
+      <figcaption class="slot-hint"><svg class="ic" aria-hidden="true"><use href="#i-img"/></svg><strong>Portada</strong><span>Foto de la comunidad o ilustración de la mariquita. 1672 × 941 px.</span><code>img/toc-portada.jpg</code></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ Pestañas ============ -->
+<div id="tabs-top"></div>
+<nav class="tabs" aria-label="Secciones de la teoría de cambio">
+  <div class="wrap">
+    <div class="tablist" role="tablist">
+      <button class="tab" type="button" role="tab" data-tab="teoria" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg>Teoría de cambio</button>
+      <button class="tab" type="button" role="tab" data-tab="problema" aria-selected="false" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-fork"/></svg>Problema</button>
+      <button class="tab" type="button" role="tab" data-tab="actividades" aria-selected="false" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-branch"/></svg>Actividades<span class="cnt">7</span></button>
+      <button class="tab" type="button" role="tab" data-tab="resultados" aria-selected="false" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-pr"/></svg>Resultados<span class="cnt">11</span></button>
+      <button class="tab" type="button" role="tab" data-tab="impacto" aria-selected="false" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-commit"/></svg>Impacto</button>
+      <button class="tab" type="button" role="tab" data-tab="riesgos" aria-selected="false" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-issue"/></svg>Riesgos<span class="cnt">6</span></button>
+      <button class="tab" type="button" role="tab" data-tab="medicion" aria-selected="false" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Medición</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+
+<!-- ====================================================================
+     TEORÍA DE CAMBIO (resumen)
+     ==================================================================== -->
+<section class="panel" data-panel="teoria">
+  <div class="grid">
+    <div class="stack">
+
+      <div class="box">
+        <div class="box-h"><svg class="ic" aria-hidden="true"><use href="#i-branch"/></svg><h2>Del problema al impacto</h2></div>
+        <div class="box-b">
+          <svg class="graph" viewBox="0 0 380 226" role="img" aria-label="Gráfico de red: un problema, las actividades, los resultados a corto plazo y los resultados a mediano plazo salen de main y vuelven a main como impacto.">
+            <g fill="none" stroke-width="3" stroke-linecap="round">
+              <path class="g-path" pathLength="1" style="--d:.1s;stroke:var(--plum)"  d="M14 34H352"/>
+              <path class="g-path" pathLength="1" style="--d:.5s;stroke:var(--pink)"   d="M44 34C44 188 52 204 78 204L288 204C314 204 322 188 322 34"/>
+              <path class="g-path" pathLength="1" style="--d:.9s;stroke:var(--purple)" d="M64 34C64 148 72 164 98 164L268 164C294 164 302 148 302 34"/>
+              <path class="g-path" pathLength="1" style="--d:1.3s;stroke:var(--blue)"  d="M84 34C84 108 92 124 118 124L248 124C274 124 282 108 282 34"/>
+              <path class="g-path" pathLength="1" style="--d:1.7s;stroke:var(--salmon)" d="M104 34C104 68 112 84 138 84L228 84C254 84 262 68 262 34"/>
+            </g>
+            <!-- inicio de cada rama -->
+            <circle class="g-node" style="--d:.6s"  cx="78"  cy="204" r="4.5" fill="#fff" stroke="var(--pink)"   stroke-width="2.5"/>
+            <circle class="g-node" style="--d:1.0s" cx="98"  cy="164" r="4.5" fill="#fff" stroke="var(--purple)" stroke-width="2.5"/>
+            <circle class="g-node" style="--d:1.4s" cx="118" cy="124" r="4.5" fill="#fff" stroke="var(--blue)"   stroke-width="2.5"/>
+            <circle class="g-node" style="--d:1.8s" cx="138" cy="84"  r="4.5" fill="#fff" stroke="var(--salmon)" stroke-width="2.5"/>
+            <!-- commits de las actividades -->
+            <circle class="g-node" style="--d:1.9s" cx="140" cy="164" r="3.5" fill="var(--purple)"/>
+            <circle class="g-node" style="--d:2.0s" cx="183" cy="164" r="3.5" fill="var(--purple)"/>
+            <circle class="g-node" style="--d:2.1s" cx="226" cy="164" r="3.5" fill="var(--purple)"/>
+            <!-- integraciones a main -->
+            <circle class="g-node" style="--d:2.4s" cx="262" cy="34" r="5" fill="var(--salmon)" stroke="#fff" stroke-width="2"/>
+            <circle class="g-node" style="--d:2.5s" cx="282" cy="34" r="5" fill="var(--blue)"   stroke="#fff" stroke-width="2"/>
+            <circle class="g-node" style="--d:2.6s" cx="302" cy="34" r="5" fill="var(--purple)" stroke="#fff" stroke-width="2"/>
+            <circle class="g-node" style="--d:2.7s" cx="322" cy="34" r="5" fill="var(--pink)"   stroke="#fff" stroke-width="2"/>
+            <circle class="g-node" style="--d:2.9s" cx="352" cy="34" r="10" fill="#ffcf33" stroke="var(--plum)" stroke-width="3"/>
+            <circle class="g-node" style="--d:.1s"  cx="14"  cy="34" r="4" fill="var(--plum)"/>
+            <text class="mono" x="14" y="16">main</text>
+            <text x="352" y="16" text-anchor="end" data-en="impact">impacto</text>
+            <text x="183" y="76"  text-anchor="middle" data-en="medium term">mediano plazo</text>
+            <text x="183" y="116" text-anchor="middle" data-en="short term">corto plazo</text>
+            <text x="183" y="156" text-anchor="middle" data-en="activities">actividades</text>
+            <text x="183" y="196" text-anchor="middle" data-en="problem">problema</text>
+          </svg>
+          <p class="cap">Un fork para el problema, siete branches para las actividades y once pull requests para los resultados. Cuando los datos los respaldan, se integran a <code>main</code> como impacto.</p>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-h cbar"><span class="av" aria-hidden="true"></span><strong>debug-colectiva</strong><span class="msg">Un laboratorio social para mujeres de ciencias sociales</span></div>
+        <button class="frow" type="button" data-goto="problema"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><span class="fn">problema</span><span class="fd">1 fork con 4 causas y la población a la que llegamos</span></button>
+        <button class="frow" type="button" data-goto="actividades"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><span class="fn">actividades</span><span class="fd">7 branches, cada una con los productos que entrega</span></button>
+        <button class="frow" type="button" data-goto="resultados"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><span class="fn">resultados</span><span class="fd">11 pull requests: 5 a corto plazo y 6 a mediano plazo</span></button>
+        <button class="frow" type="button" data-goto="impacto"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span class="fn">IMPACTO.md</span><span class="fd">Un ecosistema donde ellas son reconocidas como productoras de conocimiento</span></button>
+        <button class="frow" type="button" data-goto="riesgos"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><span class="fn">riesgos</span><span class="fd">Supuestos clave y 6 riesgos con su mitigación</span></button>
+        <button class="frow" type="button" data-goto="medicion"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><span class="fn">medicion</span><span class="fd">Cómo y cuándo medimos cada nivel</span></button>
+      </div>
+
+      <div class="box">
+        <div class="box-h"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><h2>README.md</h2></div>
+        <div class="readme">
+          <h2>Cómo leer esta teoría de cambio</h2>
+          <p>Trabajamos como se trabaja en GitHub: no se edita la realidad directamente. Se copia el problema, se prueba un cambio en una rama aparte y se pide integrarlo cuando hay evidencia.</p>
+          <div class="tbl">
+            <table>
+              <thead><tr><th>En GitHub</th><th>En Debug Colectiva</th><th>Qué significa</th></tr></thead>
+              <tbody>
+                <tr><td><code>fork</code></td><td>Problema</td><td>Copiamos un problema real para estudiarlo sin tocar el original.</td></tr>
+                <tr><td><code>branch</code></td><td>Actividad</td><td>Probamos un cambio que sale de ese problema.</td></tr>
+                <tr><td><code>commit</code></td><td>Producto</td><td>Algo concreto que entregamos: un taller, una guía, una alianza.</td></tr>
+                <tr><td><code>pull request</code></td><td>Resultado</td><td>El cambio que esperamos ver en las participantes. Se revisa con datos.</td></tr>
+                <tr><td><code>Actions</code></td><td>Medición</td><td>Diagnósticos que se repiten y actualizan la evidencia.</td></tr>
+                <tr><td><code>main</code></td><td>Impacto</td><td>Lo que cambia de forma duradera cuando los resultados se integran.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Enfoque comunitario, con alianzas</h3>
+          <p>El foco es totalmente comunitario: el cambio se busca en las participantes y en la red que forman entre ellas y con sus mentoras. Las alianzas con universidades y organizaciones son un medio para ampliar el alcance, dar legitimidad al programa y abrir oportunidades a las egresadas.</p>
+          <p>Por eso la teoría no promete que las instituciones cambien sus prácticas por efecto del programa. Lo que sí propone es una cadena con actividades explícitas de alianza y resultados de alianza que se pueden medir.</p>
+        </div>
+      </div>
+    </div>
+
+    <aside class="side" aria-label="Acerca del proyecto">
+      <div class="box">
+        <div class="box-h"><h2>Acerca de</h2></div>
+        <div class="box-b">
+          <p>Comunidad que acompaña a mujeres de ciencias sociales en espacios digitales y técnicos.</p>
+          <div class="topics">
+            <span class="topic">ciencias-sociales</span><span class="topic">mujeres-en-tech</span><span class="topic">latinoamérica</span><span class="topic">portafolio-digital</span><span class="topic">github</span><span class="topic">comunidad</span>
+          </div>
+        </div>
+      </div>
+      <div class="box">
+        <div class="box-h"><h2>Contribuidoras</h2><span class="cnt">6</span></div>
+        <div class="box-b">
+          <!-- IMAGEN · Equipo: una foto cuadrada por persona (400 × 400 px). Si no hay foto, se ven las iniciales. -->
+          <ul class="team">
+            <li><span class="avatar" data-initials="CS" style="--bgc:var(--pink)"><img src="img/equipo/carolina-saavedra.jpg" alt="Carolina Saavedra" width="400" height="400" loading="lazy"></span><span><span class="nm">Carolina Saavedra</span><span class="rl">Directora de Comunidad</span></span></li>
+            <li><span class="avatar" data-initials="GG" style="--bgc:var(--purple)"><img src="img/equipo/greta-gongora.jpg" alt="Greta Góngora" width="400" height="400" loading="lazy"></span><span><span class="nm">Greta Góngora</span><span class="rl">Directora de Formación Técnica</span></span></li>
+            <li><span class="avatar" data-initials="EL" style="--bgc:var(--blue)"><img src="img/equipo/estelita-landa.jpg" alt="Estelita Landa" width="400" height="400" loading="lazy"></span><span><span class="nm">Estelita Landa</span><span class="rl">Directora de Investigación</span></span></li>
+            <li><span class="avatar dark" data-initials="RC" style="--bgc:var(--yellow)"><img src="img/equipo/rocsana-cubenos.jpg" alt="Rocsana Cubeños" width="400" height="400" loading="lazy"></span><span><span class="nm">Rocsana Cubeños</span><span class="rl">Directora de Alianzas Estratégicas</span></span></li>
+            <li><span class="avatar dark" data-initials="RR" style="--bgc:var(--salmon)"><img src="img/equipo/rosa-rojas.jpg" alt="Rosa Rojas" width="400" height="400" loading="lazy"></span><span><span class="nm">Rosa Rojas</span><span class="rl">Directora de Investigación</span></span></li>
+            <li><span class="avatar dark" data-initials="MN" style="--bgc:var(--lavender)"><img src="img/equipo/melissa-navarro.jpg" alt="Melissa Navarro" width="400" height="400" loading="lazy"></span><span><span class="nm">Melissa Navarro</span><span class="rl">Directora de Género</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ====================================================================
+     PROBLEMA (fork)
+     ==================================================================== -->
+<section class="panel" data-panel="problema" hidden>
+  <div class="ph">
+    <h2>Fork</h2>
+    <p>El fork es el problema que copiamos de la realidad actual para estudiarlo con evidencia antes de actuar.</p>
+  </div>
+  <div class="stack">
+
+    <article class="box fork" data-c="pink" id="fork-problema">
+      <header class="fh"><svg class="ic c" aria-hidden="true"><use href="#i-fork"/></svg><span class="fname">debug-colectiva/visibilidad-digital</span><span class="from">forked from realidad/actual</span></header>
+      <div class="fb">
+        <div class="two">
+          <div>
+            <h3>El conocimiento de las mujeres de ciencias sociales casi no circula en plataformas digitales y técnicas.</h3>
+            <p class="mute" style="margin-bottom:0">Plataformas como GitHub, LinkedIn o Substack. Cuatro causas se refuerzan entre sí.</p>
+          </div>
+          <!-- IMAGEN 2 · Problema -->
+          <figure class="slot" style="--ratio:2/1">
+            <img src="img/toc-problema.jpg" alt="Ilustración sobre la poca visibilidad del trabajo de las mujeres de ciencias sociales" width="1774" height="887" loading="lazy">
+            <figcaption class="slot-hint"><svg class="ic" aria-hidden="true"><use href="#i-img"/></svg><strong>Problema</strong><span>Ilustración o foto que muestre la falta de visibilidad. 1774 × 887 px.</span><code>img/toc-problema.jpg</code></figcaption>
+          </figure>
+        </div>
+
+        <ul class="causes" style="margin-top:22px">
+          <li class="cause"><strong>Brechas de confianza</strong><span>Dudan de que su trabajo valga la pena mostrarlo.</span></li>
+          <li class="cause"><strong>Falta de referentes</strong><span>No tienen cerca a otras mujeres de su campo que ya publiquen.</span></li>
+          <li class="cause"><strong>Barreras institucionales</strong><span>Sus espacios de trabajo o estudio no suelen promover la visibilización digital.</span></li>
+          <li class="cause"><strong>Desconocimiento de las herramientas</strong><span>En la encuesta de entrada, GitHub y Substack puntúan cerca del mínimo.</span></li>
+        </ul>
+
+        <h4 class="sub">No es un problema de motivación</h4>
+        <div class="meters">
+          <div class="meter"><span>Autoeficacia general</span><div class="track"><i style="width:83.6%"></i></div><b>4.18</b></div>
+          <div class="meter"><span>Intenciones a futuro</span><div class="track"><i style="width:91.6%"></i></div><b>4.58</b></div>
+          <div class="meter hot"><span>Redes de apoyo</span><div class="track"><i style="width:62.4%"></i></div><b>3.12</b></div>
+        </div>
+        <p class="note">Escalas de 1 a 5. Encuesta de entrada del Programa: 10 participantes y unas 116 preguntas. Confían en sí mismas y quieren seguir; lo que falta es una red que responda.</p>
+      </div>
+      <footer class="ff"><span class="lbl">Sus branches</span>
+        <button class="chip" type="button" data-goto="actividades" data-focus="br-a1">feature/seleccion-y-talleres</button>
+        <button class="chip" type="button" data-goto="actividades" data-focus="br-a3">feature/mentoria</button>
+        <button class="chip" type="button" data-goto="actividades" data-focus="br-a6">feature/alianzas</button>
+        <button class="chip" type="button" data-goto="actividades">y 4 más</button>
+      </footer>
+    </article>
+
+    <article class="box">
+      <div class="box-h"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg><h3>Población objetivo</h3></div>
+      <div class="box-b">
+        <div class="two">
+          <div>
+            <p style="margin-bottom:16px">Mujeres profesionales y estudiantes de ciencias sociales (economía, sociología, ciencia política, trabajo social, psicología y afines), vinculadas a la academia, el sector público, la sociedad civil o la consultoría, que producen conocimiento y todavía no lo han visibilizado en plataformas abiertas.</p>
+            <h4 class="sub">Nivel de entrada</h4>
+            <ul class="entry">
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><strong>No se requiere saber programar.</strong> El programa enseña principalmente Git y GitHub desde cero. Además, se brindan algunas herramientas para publicar en LinkedIn y Substack.</span></li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Sí se requiere trabajo avanzado.</strong> Cada postulante debe tener al menos un análisis, investigación o proyecto propio, terminado o en curso, que pueda adaptarse para publicarse. Un trabajo cuenta como avanzado cuando ya tiene una estructura y está listo para publicar: solo falta definir el enfoque de cómo publicarlo o corregir detalles menores.</span></li>
+            </ul>
+          </div>
+          <!-- BORRADOR · IMAGEN 3 · Participantes: oculta. Para mostrarla, borra esta línea y la línea "FIN BORRADOR".
+          <figure class="slot" style="--ratio:1672/941">
+            <img src="img/toc-participantes.jpg" alt="Participantes del programa durante una sesión" width="1672" height="941" loading="lazy">
+            <figcaption class="slot-hint"><svg class="ic" aria-hidden="true"><use href="#i-img"/></svg><strong>Participantes</strong><span>Foto de una sesión o de las participantes. 1672 × 941 px.</span><code>img/toc-participantes.jpg</code></figcaption>
+          </figure>
+          FIN BORRADOR -->
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ====================================================================
+     ACTIVIDADES (branches) y PRODUCTOS (commits)
+     ==================================================================== -->
+<section class="panel" data-panel="actividades" hidden>
+  <div class="ph">
+    <h2>Branches</h2>
+    <p>Cada branch es una actividad del equipo. Sus commits son los productos que entrega: lo que el programa da directamente. Abre una para verlos con su meta y su fuente de verificación.</p>
+  </div>
+  <div class="box">
+    <div class="box-h"><svg class="ic" aria-hidden="true"><use href="#i-branch"/></svg><h3>Activas</h3><span class="cnt">7</span></div>
+
+    <details class="brow" data-c="purple" id="br-a1">
+      <summary>
+        <span class="aid">A1</span>
+        <span class="bname"><svg class="ic" aria-hidden="true"><use href="#i-branch"/></svg>feature/seleccion-y-talleres</span>
+        <span class="meta"><span>Formación</span><span>2 commits</span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></span>
+        <span class="bdesc">Seleccionar participantes con proyecto avanzado y diseñar los talleres prácticos de Git y GitHub y de storytelling técnico. Además, se dan algunas pautas para publicar en LinkedIn y Substack.</span>
+      </summary>
+      <div class="bbody">
+        <!-- BORRADOR · IMAGEN 4 · Talleres: oculta. Para mostrarla, borra esta línea y la línea "FIN BORRADOR".
+        <figure class="slot bmedia" style="--ratio:16/9">
+          <img src="img/toc-talleres.jpg" alt="Taller práctico de Git y GitHub" width="1280" height="720" loading="lazy">
+          <figcaption class="slot-hint"><svg class="ic" aria-hidden="true"><use href="#i-img"/></svg><strong>Talleres</strong><span>Foto o captura de un taller de Git y GitHub. 1280 × 720 px.</span><code>img/toc-talleres.jpg</code></figcaption>
+        </figure>
+        FIN BORRADOR -->
+        <ul class="commits">
+          <li>
+            <div class="c-head"><span class="c-id">P1</span><strong>Talleres impartidos</strong></div>
+            <p class="c-desc">Sesiones prácticas realizadas en la cohorte.</p>
+            <dl class="c-meta"><div><dt>Meta</dt><dd><ul><li>4 talleres sobre Git y GitHub</li><li>1 sobre storytelling</li><li>1 sobre LinkedIn y Substack</li></ul></dd></div><div><dt>Fuente de verificación</dt><dd>Calendario y registro de sesiones</dd></div></dl>
+          </li>
+          <li>
+            <div class="c-head"><span class="c-id">P6</span><strong>Ruta completada</strong></div>
+            <p class="c-desc">Participantes que asisten a 95% o más de las sesiones y entregan su proyecto.</p>
+            <dl class="c-meta"><div><dt>Meta</dt><dd>80% de la cohorte</dd></div><div><dt>Fuente de verificación</dt><dd>Asistencia y entregas</dd></div></dl>
+          </li>
+        </ul>
+        <div class="links"><button class="lbtn" type="button" data-goto="problema" data-focus="fork-problema"><svg class="ic" aria-hidden="true"><use href="#i-fork"/></svg>Ver el problema</button></div>
+      </div>
+    </details>
+
+    <details class="brow" data-c="pink" id="br-a2">
+      <summary>
+        <span class="aid">A2</span>
+        <span class="bname"><svg class="ic" aria-hidden="true"><use href="#i-branch"/></svg>feature/mentoras</span>
+        <span class="meta"><span>Acompañamiento</span><span>1 commit</span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></span>
+        <span class="bdesc">Convocar, seleccionar y formar mentoras con enfoque de género y acompañamiento empático, y que sean visibles en plataformas digitales.</span>
+      </summary>
+      <div class="bbody">
+        <ul class="commits">
+          <li>
+            <div class="c-head"><span class="c-id">P2</span><strong>Mentoras formadas</strong></div>
+            <p class="c-desc">Mentoras que completan la inducción en enfoque de género y acompañamiento.</p>
+            <dl class="c-meta"><div><dt>Meta</dt><dd>1 mentora por cada participante</dd></div><div><dt>Fuente de verificación</dt><dd>Registro de inducción</dd></div></dl>
+          </li>
+        </ul>
+        <div class="links"><button class="lbtn" type="button" data-goto="problema" data-focus="fork-problema"><svg class="ic" aria-hidden="true"><use href="#i-fork"/></svg>Ver el problema</button></div>
+      </div>
+    </details>
+
+    <details class="brow" data-c="pink" id="br-a3">
+      <summary>
+        <span class="aid">A3</span>
+        <span class="bname"><svg class="ic" aria-hidden="true"><use href="#i-branch"/></svg>feature/mentoria</span>
+        <span class="meta"><span>Acompañamiento</span><span>1 commit</span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></span>
+        <span class="bdesc">Emparejar y facilitar sesiones de mentoría 1 a 1 y grupales.</span>
+      </summary>
+      <div class="bbody">
+        <!-- BORRADOR · IMAGEN 5 · Mentoría: oculta. Para mostrarla, borra esta línea y la línea "FIN BORRADOR".
+        <figure class="slot bmedia" style="--ratio:16/9">
+          <img src="img/toc-mentoria.jpg" alt="Sesión de mentoría entre una mentora y una participante" width="1280" height="720" loading="lazy">
+          <figcaption class="slot-hint"><svg class="ic" aria-hidden="true"><use href="#i-img"/></svg><strong>Mentoría</strong><span>Foto o captura de una sesión de mentoría. 1280 × 720 px.</span><code>img/toc-mentoria.jpg</code></figcaption>
+        </figure>
+        FIN BORRADOR -->
+        <ul class="commits">
+          <li>
+            <div class="c-head"><span class="c-id">P3</span><strong>Mentoría facilitada</strong></div>
+            <p class="c-desc">Sesiones por participante.</p>
+            <dl class="c-meta"><div><dt>Meta</dt><dd>4 sesiones 1 a 1 y 4 grupales por participante</dd></div><div><dt>Fuente de verificación</dt><dd>Bitácora de mentoría</dd></div></dl>
+          </li>
+        </ul>
+        <div class="links"><button class="lbtn" type="button" data-goto="problema" data-focus="fork-problema"><svg class="ic" aria-hidden="true"><use href="#i-fork"/></svg>Ver el problema</button></div>
+      </div>
+    </details>
+
+    <details class="brow" data-c="pink" id="br-a4">
+      <summary>
+        <span class="aid">A4</span>
+        <span class="bname"><svg class="ic" aria-hidden="true"><use href="#i-branch"/></svg>feature/espacios-colaborativos</span>
+        <span class="meta"><span>Acompañamiento</span><span>1 commit</span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></span>
+        <span class="bdesc">Crear y moderar espacios comunitarios y círculos de aprendizaje entre pares.</span>
+      </summary>
+      <div class="bbody">
+        <!-- BORRADOR · IMAGEN 6 · Espacios colaborativos: oculta. Para mostrarla, borra esta línea y la línea "FIN BORRADOR".
+        <figure class="slot bmedia" style="--ratio:16/9">
+          <img src="img/toc-espacios-colaborativos.jpg" alt="Encuentro de participantes en un espacio colaborativo" width="1280" height="720" loading="lazy">
+          <figcaption class="slot-hint"><svg class="ic" aria-hidden="true"><use href="#i-img"/></svg><strong>Espacios colaborativos</strong><span>Foto de un círculo de aprendizaje o del encuentro. 1280 × 720 px.</span><code>img/toc-espacios-colaborativos.jpg</code></figcaption>
+        </figure>
+        FIN BORRADOR -->
+        <ul class="commits">
+          <li>
+            <div class="c-head"><span class="c-id">P4</span><strong>Espacios colaborativos</strong></div>
+            <p class="c-desc">Espacios de encuentro entre pares, los círculos de aprendizaje, que podrían incluir un encuentro presencial.</p>
+            <dl class="c-meta"><div><dt>Meta</dt><dd><ul><li>2 espacios colaborativos</li><li>Encuentro presencial: por definir</li></ul></dd></div><div><dt>Fuente de verificación</dt><dd>Listas de asistencia</dd></div></dl>
+          </li>
+        </ul>
+        <div class="links"><button class="lbtn" type="button" data-goto="problema" data-focus="fork-problema"><svg class="ic" aria-hidden="true"><use href="#i-fork"/></svg>Ver el problema</button></div>
+      </div>
+    </details>
+
+    <details class="brow" data-c="purple" id="br-a5">
+      <summary>
+        <span class="aid">A5</span>
+        <span class="bname"><svg class="ic" aria-hidden="true"><use href="#i-branch"/></svg>feature/guias-y-seguridad-digital</span>
+        <span class="meta"><span>Formación</span><span>3 commits</span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></span>
+        <span class="bdesc">Crear guías, plantillas y recursos abiertos paso a paso, y un protocolo de seguridad digital para las primeras publicaciones.</span>
+      </summary>
+      <div class="bbody">
+        <!-- BORRADOR · IMAGEN 7 · Guías: oculta. Para mostrarla, borra esta línea y la línea "FIN BORRADOR".
+        <figure class="slot bmedia" style="--ratio:16/9">
+          <img src="img/toc-guias.png" alt="Repositorio de guías de Debug Colectiva en GitHub" width="1280" height="720" loading="lazy">
+          <figcaption class="slot-hint"><svg class="ic" aria-hidden="true"><use href="#i-img"/></svg><strong>Guías</strong><span>Captura del repositorio de guías en GitHub. 1280 × 720 px.</span><code>img/toc-guias.png</code></figcaption>
+        </figure>
+        FIN BORRADOR -->
+        <ul class="commits">
+          <li>
+            <div class="c-head"><span class="c-id">P5</span><strong>Guías y recursos abiertos</strong></div>
+            <p class="c-desc">Guías publicadas en un repositorio público.</p>
+            <dl class="c-meta"><div><dt>Meta</dt><dd>Guías: GitHub, LinkedIn, Substack, storytelling técnico y seguridad digital</dd></div><div><dt>Fuente de verificación</dt><dd>Repositorio de Debug Colectiva</dd></div></dl>
+          </li>
+          <li>
+            <div class="c-head"><span class="c-id">P7</span><strong>Banco de proyectos</strong></div>
+            <p class="c-desc">Proyectos listos para publicar.</p>
+            <dl class="c-meta"><div><dt>Meta</dt><dd>1 por cada participante que completa la ruta</dd></div><div><dt>Fuente de verificación</dt><dd>Revisión del equipo con rúbrica</dd></div></dl>
+          </li>
+          <li>
+            <div class="c-head"><span class="c-id">P9</span><strong>Protocolo de seguridad digital</strong></div>
+            <p class="c-desc">Protocolo diseñado y socializado antes de las primeras publicaciones.</p>
+            <dl class="c-meta"><div><dt>Meta</dt><dd>1 protocolo socializado con el 100% de la cohorte</dd></div><div><dt>Fuente de verificación</dt><dd>Documento y acta de la sesión</dd></div></dl>
+          </li>
+        </ul>
+        <div class="links"><button class="lbtn" type="button" data-goto="problema" data-focus="fork-problema"><svg class="ic" aria-hidden="true"><use href="#i-fork"/></svg>Ver el problema</button></div>
+      </div>
+    </details>
+
+    <details class="brow" data-c="blue" id="br-a6">
+      <summary>
+        <span class="aid">A6</span>
+        <span class="bname"><svg class="ic" aria-hidden="true"><use href="#i-branch"/></svg>feature/alianzas</span>
+        <span class="meta"><span>Alianzas</span><span>1 commit</span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></span>
+        <span class="bdesc">Construir alianzas con universidades y organizaciones para convocar, difundir y abrir espacios de visibilidad a las egresadas.</span>
+      </summary>
+      <div class="bbody">
+        <!-- BORRADOR · IMAGEN 8 · Logos de aliadas: oculta. Para mostrarla, borra esta línea y la línea "FIN BORRADOR".
+        <div class="logos" style="margin-bottom:16px">
+          <figure class="slot is-small" style="--ratio:3/2"><img src="img/aliadas/aliada-1.png" alt="Logo de la primera aliada" width="600" height="400" loading="lazy"><figcaption class="slot-hint"><svg class="ic" aria-hidden="true"><use href="#i-img"/></svg><strong>Logo 1</strong><span>600 × 400 px</span><code>img/aliadas/aliada-1.png</code></figcaption></figure>
+          <figure class="slot is-small" style="--ratio:3/2"><img src="img/aliadas/aliada-2.png" alt="Logo de la segunda aliada" width="600" height="400" loading="lazy"><figcaption class="slot-hint"><svg class="ic" aria-hidden="true"><use href="#i-img"/></svg><strong>Logo 2</strong><span>600 × 400 px</span><code>img/aliadas/aliada-2.png</code></figcaption></figure>
+          <figure class="slot is-small" style="--ratio:3/2"><img src="img/aliadas/aliada-3.png" alt="Logo de la tercera aliada" width="600" height="400" loading="lazy"><figcaption class="slot-hint"><svg class="ic" aria-hidden="true"><use href="#i-img"/></svg><strong>Logo 3</strong><span>600 × 400 px</span><code>img/aliadas/aliada-3.png</code></figcaption></figure>
+          <figure class="slot is-small" style="--ratio:3/2"><img src="img/aliadas/aliada-4.png" alt="Logo de la cuarta aliada" width="600" height="400" loading="lazy"><figcaption class="slot-hint"><svg class="ic" aria-hidden="true"><use href="#i-img"/></svg><strong>Logo 4</strong><span>600 × 400 px</span><code>img/aliadas/aliada-4.png</code></figcaption></figure>
+        </div>
+        FIN BORRADOR -->
+        <ul class="commits">
+          <li>
+            <div class="c-head"><span class="c-id">P8</span><strong>Alianzas formalizadas</strong></div>
+            <p class="c-desc">Acuerdos escritos con universidades u organizaciones.</p>
+            <dl class="c-meta"><div><dt>Meta</dt><dd>3 alianzas por cohorte</dd></div><div><dt>Fuente de verificación</dt><dd>Cartas o acuerdos firmados</dd></div></dl>
+          </li>
+        </ul>
+        <div class="links"><button class="lbtn" type="button" data-goto="problema" data-focus="fork-problema"><svg class="ic" aria-hidden="true"><use href="#i-fork"/></svg>Ver el problema</button><button class="lbtn" type="button" data-goto="resultados" data-focus="m5"><svg class="ic" aria-hidden="true"><use href="#i-pr"/></svg>Ver el resultado M5</button></div>
+      </div>
+    </details>
+
+    <details class="brow" data-c="plum" id="br-a7">
+      <summary>
+        <span class="aid">A7</span>
+        <span class="bname"><svg class="ic" aria-hidden="true"><use href="#i-branch"/></svg>feature/medicion</span>
+        <span class="meta"><span>Medición</span><span>1 commit</span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></span>
+        <span class="bdesc">Medir: diagnóstico de ingreso, de cierre y de seguimiento.</span>
+      </summary>
+      <div class="bbody">
+        <ul class="commits">
+          <li>
+            <div class="c-head"><span class="c-id">Datos</span><strong>Datos para todos los indicadores de resultado</strong></div>
+            <p class="c-desc">Esta actividad alimenta los indicadores de resultado: la línea base de cada cohorte, el cierre y el seguimiento.</p>
+          </li>
+        </ul>
+        <div class="links"><button class="lbtn" type="button" data-goto="medicion"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Ver el plan de medición</button></div>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<!-- ====================================================================
+     RESULTADOS (pull requests)
+     ==================================================================== -->
+<section class="panel" data-panel="resultados" hidden>
+  <div class="ph">
+    <h2>Pull requests</h2>
+    <p>Un resultado es un cambio que pedimos integrar a <code>main</code>. Se integra cuando los datos lo respaldan. Abre cada uno para ver su línea base, su meta y cómo se mide.</p>
+  </div>
+  <div class="stack">
+
+    <div class="box pr-group" data-c="blue">
+      <div class="box-h"><svg class="ic c" aria-hidden="true"><use href="#i-pr"/></svg><h3>Resultados a corto plazo</h3><span class="mute" style="font-weight:400">Al terminar el programa (mes 4)</span><span class="cnt">5</span></div>
+
+      <details class="rrow" id="r1">
+        <summary><span class="rid">R1</span><span class="rname">Capacidades técnicas</span><span class="goal">80% de la cohorte</span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="rbody">
+          <p>Participantes que logran todas las tareas de una rúbrica práctica: crear un repositorio con README y publicarlo en LinkedIn o Substack.</p>
+          <dl class="c-meta three"><div><dt>Línea base</dt><dd>GitHub y Substack cerca del mínimo</dd></div><div><dt>Meta</dt><dd>80% de la cohorte</dd></div><div><dt>Fuente y momento</dt><dd>Rúbrica de desempeño al cierre</dd></div></dl>
+        </div>
+      </details>
+      <details class="rrow" id="r2">
+        <summary><span class="rid">R2</span><span class="rname">Confianza para publicar</span><span class="goal">Subescala +0.5 puntos</span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="rbody">
+          <p>Puntaje promedio de una subescala nueva sobre confianza para mostrar su trabajo (1 a 5). La autoeficacia general ya es alta, así que se mide algo más específico.</p>
+          <dl class="c-meta three"><div><dt>Línea base</dt><dd>Autoeficacia general: 4.18. Subescala: por medir al ingreso</dd></div><div><dt>Meta</dt><dd>Subescala: +0.5 puntos. Autoeficacia general: mantener 4.18 o más</dd></div><div><dt>Fuente y momento</dt><dd>Diagnóstico de ingreso y cierre</dd></div></dl>
+        </div>
+      </details>
+      <details class="rrow" id="r3">
+        <summary><span class="rid">R3</span><span class="rname">Red de apoyo</span><span class="goal">3.8 o más</span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="rbody">
+          <p>Puntaje promedio en la escala de redes de apoyo (1 a 5).</p>
+          <dl class="c-meta three"><div><dt>Línea base</dt><dd>3.12</dd></div><div><dt>Meta</dt><dd>3.8 o más (+0.7)</dd></div><div><dt>Fuente y momento</dt><dd>Diagnóstico de ingreso y cierre</dd></div></dl>
+        </div>
+      </details>
+      <details class="rrow" id="r4">
+        <summary><span class="rid">R4</span><span class="rname">Primer hito de publicación</span><span class="goal">80% de la cohorte</span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="rbody">
+          <p>Participantes con al menos un repositorio, perfil o artículo público.</p>
+          <dl class="c-meta three"><div><dt>Línea base</dt><dd>Por medir al ingreso</dd></div><div><dt>Meta</dt><dd>80% de la cohorte</dd></div><div><dt>Fuente y momento</dt><dd>Revisión de perfiles públicos al cierre</dd></div></dl>
+        </div>
+      </details>
+      <details class="rrow" id="r5">
+        <summary><span class="rid">R5</span><span class="rname">Referentes cercanas</span><span class="goal">80% de la cohorte</span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="rbody">
+          <p>Participantes que identifican al menos una referente o mentora con quien seguirán en contacto.</p>
+          <dl class="c-meta three"><div><dt>Línea base</dt><dd>Por medir al ingreso</dd></div><div><dt>Meta</dt><dd>80% de la cohorte</dd></div><div><dt>Fuente y momento</dt><dd>Diagnóstico de cierre</dd></div></dl>
+        </div>
+      </details>
+    </div>
+
+    <div class="box pr-group" data-c="purple">
+      <div class="box-h"><svg class="ic c" aria-hidden="true"><use href="#i-pr"/></svg><h3>Resultados a mediano plazo</h3><span class="mute" style="font-weight:400">6 meses después de terminar el programa</span><span class="cnt">6</span></div>
+
+      <details class="rrow" id="m1">
+        <summary><span class="rid">M1</span><span class="rname">Publicación recurrente</span><span class="goal">60% de las egresadas</span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="rbody">
+          <p>Egresadas con al menos una publicación nueva cada 2 meses durante los 6 meses.</p>
+          <dl class="c-meta three"><div><dt>Línea base</dt><dd>No aplica</dd></div><div><dt>Meta</dt><dd>60% de las egresadas</dd></div><div><dt>Fuente y momento</dt><dd>Revisión de perfiles públicos a los 6 meses</dd></div></dl>
+        </div>
+      </details>
+      <details class="rrow" id="m2">
+        <summary><span class="rid">M2</span><span class="rname">Producción propia</span><span class="goal">2 piezas por egresada</span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="rbody">
+          <p>Piezas nuevas publicadas por egresada más allá del proyecto del taller.</p>
+          <dl class="c-meta three"><div><dt>Línea base</dt><dd>No aplica</dd></div><div><dt>Meta</dt><dd>2 piezas por egresada en promedio</dd></div><div><dt>Fuente y momento</dt><dd>Revisión de perfiles públicos a los 6 meses</dd></div></dl>
+        </div>
+      </details>
+      <details class="rrow" id="m3">
+        <summary><span class="rid">M3</span><span class="rname">Red activa entre pares</span><span class="goal">50% de las egresadas</span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="rbody">
+          <p>Egresadas que participan al menos una vez al mes en intercambios de la comunidad (retroalimentación, colaboración, oportunidades) sin que el equipo convoque.</p>
+          <dl class="c-meta three"><div><dt>Línea base</dt><dd>Red de apoyo al cierre: ver R3</dd></div><div><dt>Meta</dt><dd>50% de las egresadas</dd></div><div><dt>Fuente y momento</dt><dd>Registro del canal de la comunidad y encuesta de seguimiento</dd></div></dl>
+        </div>
+      </details>
+      <details class="rrow" id="m4">
+        <summary><span class="rid">M4</span><span class="rname">Mentoría entre pares</span><span class="goal">25% de las egresadas</span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="rbody">
+          <p>Egresadas que asumen rol de mentora o co-facilitadora en una nueva cohorte.</p>
+          <dl class="c-meta three"><div><dt>Línea base</dt><dd>No aplica</dd></div><div><dt>Meta</dt><dd>25% de las egresadas</dd></div><div><dt>Fuente y momento</dt><dd>Registro de la nueva cohorte</dd></div></dl>
+        </div>
+      </details>
+      <details class="rrow" id="m5">
+        <summary><span class="rid">M5</span><span class="rname">Alianzas activas</span><span class="goal">67% de las alianzas</span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="rbody">
+          <p>Alianzas formalizadas que difunden convocatorias, abren charlas o vitrinas de proyectos, u ofrecen oportunidades a egresadas.</p>
+          <dl class="c-meta three"><div><dt>Línea base</dt><dd>No aplica</dd></div><div><dt>Meta</dt><dd>67% de las alianzas formalizadas, dentro de 12 meses</dd></div><div><dt>Fuente y momento</dt><dd>Registro de acciones con aliadas</dd></div></dl>
+        </div>
+      </details>
+      <details class="rrow" id="m6">
+        <summary><span class="rid">M6</span><span class="rname">Oportunidades recibidas</span><span class="goal">40% de las egresadas</span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="rbody">
+          <p>Egresadas que recibieron al menos una invitación, colaboración, entrevista o convocatoria a partir de lo que publicaron.</p>
+          <dl class="c-meta three"><div><dt>Línea base</dt><dd>No aplica</dd></div><div><dt>Meta</dt><dd>40% de las egresadas</dd></div><div><dt>Fuente y momento</dt><dd>Encuesta de seguimiento a los 6 meses</dd></div></dl>
+        </div>
+      </details>
+    </div>
+
+    <p class="note">Las metas se expresan como porcentajes de la cohorte, para que sirvan con cualquier tamaño de grupo, y están en validación con el equipo.</p>
+  </div>
+</section>
+
+<!-- ====================================================================
+     IMPACTO (main)
+     ==================================================================== -->
+<section class="panel" data-panel="impacto" hidden>
+  <div class="ph">
+    <h2>main</h2>
+    <p>Lo que cambia de forma duradera cuando los resultados se integran.</p>
+  </div>
+  <div class="stack">
+    <div class="box">
+      <div class="box-h"><svg class="ic" aria-hidden="true"><use href="#i-commit"/></svg><h3>main</h3><span class="badge main">Rama principal</span></div>
+      <div class="box-b impact">
+        <!-- IMAGEN 9 · Impacto -->
+        <figure class="slot" style="--ratio:2/1;margin-bottom:6px">
+          <img src="img/toc-impacto.jpg" alt="Mujeres de ciencias sociales compartiendo su trabajo en plataformas digitales" width="1774" height="887" loading="lazy">
+          <figcaption class="slot-hint"><svg class="ic" aria-hidden="true"><use href="#i-img"/></svg><strong>Impacto</strong><span>Banner con la comunidad o con una publicación de una egresada. 1774 × 887 px.</span><code>img/toc-impacto.jpg</code></figcaption>
+        </figure>
+        <h3>Un ecosistema digital y técnico más diverso, donde las mujeres de ciencias sociales son reconocidas como productoras de conocimiento técnico, cuantitativo y cualitativo, y su voz pesa más en las decisiones públicas y sociales.</h3>
+        <p>El impacto se sitúa en la trayectoria de las mujeres y en el ecosistema que forman con sus aliadas. No se afirma que las instituciones donde trabajan cambiarán por efecto del programa. A 3 a 5 años, la visión de Debug Colectiva es crecer como un laboratorio social:</p>
+        <ul class="rail">
+          <li>Llegar a más mujeres de Latinoamérica</li>
+          <li>Enseñar más habilidades</li>
+          <li>Basar cada solución en diagnósticos continuos</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="box-h"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><h3>Indicadores de impacto</h3><span class="cnt">5</span></div>
+      <div class="box-b">
+        <div class="tbl" style="margin-top:0">
+          <table>
+            <thead><tr><th>Indicador</th><th>Meta</th><th>Fuente y momento</th></tr></thead>
+            <tbody>
+              <tr><td style="white-space:normal"><strong>I1. Presencia pública vigente</strong><br><span class="mute">Egresadas, de todas las cohortes, con alguna publicación en los últimos 6 meses.</span></td><td>50% a los 3 años</td><td>Revisión de perfiles públicos</td></tr>
+              <tr><td style="white-space:normal"><strong>I2. Reconocimiento como productoras de conocimiento</strong><br><span class="mute">Egresadas con al menos una invitación, citación o uso de su trabajo en conferencias, redes de política o medios.</span></td><td>30% a los 3 años</td><td>Encuesta de egresadas y búsqueda pública</td></tr>
+              <tr><td style="white-space:normal"><strong>I3. Alcance</strong><br><span class="mute">Mujeres acompañadas en total y países de Latinoamérica con participantes.</span></td><td>Por definir en la estrategia de crecimiento</td><td>Registro de cohortes</td></tr>
+              <tr><td style="white-space:normal"><strong>I4. Ecosistema aliado</strong><br><span class="mute">Organizaciones que mantienen una colaboración sostenida con el programa.</span></td><td>5 organizaciones entre los 3 y 5 años</td><td>Registro de alianzas</td></tr>
+              <tr><td style="white-space:normal"><strong>I5. Diagnóstico continuo</strong><br><span class="mute">Ciclos del programa que ajustan su diseño con datos del diagnóstico previo.</span></td><td>100% de los ciclos</td><td>Informe de cada ciclo</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================
+     SUPUESTOS Y RIESGOS (issues)
+     ==================================================================== -->
+<section class="panel" data-panel="riesgos" hidden>
+  <div class="ph">
+    <h2>Issues</h2>
+    <p>Lo que debe cumplirse para que la cadena funcione, y lo que podría frenarla.</p>
+  </div>
+  <div class="stack">
+
+    <div class="box">
+      <div class="box-h"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><h3>Supuestos clave</h3><span class="mute" style="font-weight:400">Condiciones externas que deben cumplirse</span></div>
+      <div class="box-b">
+        <ul class="checks">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-circle"/></svg><span>Las participantes tienen acceso a internet, equipo de cómputo y tiempo fuera de su jornada laboral o académica.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-circle"/></svg><span>Los proyectos de las participantes pueden adaptarse para publicarse sin violar acuerdos de confidencialidad ni derechos de autor de sus empleadoras.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-circle"/></svg><span>Hay profesionales con trayectoria dispuestas a ser mentoras voluntarias.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-circle"/></svg><span>Hay universidades y organizaciones interesadas en aliarse con un programa comunitario.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <article class="box issue">
+      <div class="box-h"><svg class="ic" style="color:var(--pink)" aria-hidden="true"><use href="#i-issue"/></svg><h3>Sobrecarga de trabajo de las participantes</h3></div>
+      <div class="box-b"><dl><dt>Efecto</dt><dd>Deserción en los talleres</dd></dl><dl><dt>Mitigación</dt><dd>Esquemas flexibles y microentregas de proyectos</dd></dl></div>
+    </article>
+    <article class="box issue">
+      <div class="box-h"><svg class="ic" style="color:var(--pink)" aria-hidden="true"><use href="#i-issue"/></svg><h3>Trabajo doméstico u otras situaciones personales de las participantes</h3></div>
+      <div class="box-b"><dl><dt>Efecto</dt><dd>Participantes dejan el programa</dd></dl><dl><dt>Mitigación</dt><dd>No se puede evitar del todo. Acompañamiento constante</dd></dl></div>
+    </article>
+    <article class="box issue">
+      <div class="box-h"><svg class="ic" style="color:var(--pink)" aria-hidden="true"><use href="#i-issue"/></svg><h3>Temor a la exposición pública o al hostigamiento digital</h3></div>
+      <div class="box-b"><dl><dt>Efecto</dt><dd>Participantes que no publican en plataformas abiertas</dd></dl><dl><dt>Mitigación</dt><dd>Protocolo de seguridad digital (P9) y acompañamiento colectivo en los primeros lanzamientos</dd></dl></div>
+    </article>
+    <article class="box issue">
+      <div class="box-h"><svg class="ic" style="color:var(--pink)" aria-hidden="true"><use href="#i-issue"/></svg><h3>Falta de continuidad después del programa</h3></div>
+      <div class="box-b"><dl><dt>Efecto</dt><dd>La visibilización se queda en el proyecto del taller</dd></dl><dl><dt>Mitigación</dt><dd>Rituales de comunidad y retos periódicos entre egresadas</dd></dl></div>
+    </article>
+    <article class="box issue">
+      <div class="box-h"><svg class="ic" style="color:var(--pink)" aria-hidden="true"><use href="#i-issue"/></svg><h3>Las alianzas no se concretan o quedan en el papel</h3></div>
+      <div class="box-b"><dl><dt>Efecto</dt><dd>Menos alcance y menos oportunidades para las egresadas (afecta P8 y M5)</dd></dl><dl><dt>Mitigación</dt><dd>Acuerdos con acciones concretas y fechas, y revisión semestral con cada aliada</dd></dl></div>
+    </article>
+    <article class="box issue">
+      <div class="box-h"><svg class="ic" style="color:var(--pink)" aria-hidden="true"><use href="#i-issue"/></svg><h3>Rotación o sobrecarga del equipo y de las mentoras voluntarias</h3></div>
+      <div class="box-b"><dl><dt>Efecto</dt><dd>Menos acompañamiento o cohortes que no se abren</dd></dl><dl><dt>Mitigación</dt><dd>Reparto de roles entre las directoras, inducción de mentoras y relevo entre egresadas (M4)</dd></dl></div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ====================================================================
+     MEDICIÓN (Actions)
+     ==================================================================== -->
+<section class="panel" data-panel="medicion" hidden>
+  <div class="ph">
+    <h2>Actions</h2>
+    <p>La medición es un diagnóstico que se repite. Cada corrida actualiza la evidencia y dice qué pull requests están listos para integrarse.</p>
+  </div>
+  <div class="box">
+    <div class="box-h"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><h3>Plan de medición</h3></div>
+    <div class="box-b">
+      <ol class="flow">
+        <li><h3>Ingreso</h3><span class="what">R2 a R5 · criterios de selección</span><p>Línea base de cada cohorte. Instrumento: diagnóstico de ingreso y revisión del proyecto de cada postulante.</p></li>
+        <li><h3>Durante el programa (mes 1 a 4)</h3><span class="what">P1 a P9</span><p>Seguimiento de lo que el programa entrega. Instrumento: registros de asistencia, mentoría y entregas.</p></li>
+        <li><h3>Cierre (mes 4)</h3><span class="what">R1 a R5</span><p>Resultados a corto plazo. Instrumento: diagnóstico de cierre, rúbrica de desempeño y revisión de perfiles.</p></li>
+        <li><h3>6 meses después</h3><span class="what">M1 a M6</span><p>Resultados a mediano plazo. Instrumento: encuesta de seguimiento y revisión de perfiles.</p></li>
+        <li><h3>3 a 5 años</h3><span class="what">I1 a I5</span><p>Impacto. Instrumento: encuesta a egresadas, registro de cohortes y de alianzas.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p class="copy">© <span data-year>2026</span></p>
+    <nav class="social" aria-label="Nuestras redes">
+      <span class="social-title">Nuestras redes</span>
+      <a href="https://www.linkedin.com/company/debug-colectiva/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.facebook.com/profile.php?id=61590400661060" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://github.com/DebugColectiva" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

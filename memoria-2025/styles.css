@@ -1,0 +1,180 @@
+/* Layout: escritorio retro a pantalla completa; carpetas en columna a la izquierda, ventanas arrastrables encima, barra de tareas fija abajo.
+   Diseño de un solo tema (look Windows 95), colores explícitos. */
+:root{
+  color-scheme: light;
+  --desk:#2b8a7e;          /* color de respaldo si la imagen no carga */
+  --chrome:#c3c3c3;        /* gris de ventanas */
+  --chrome-hi:#ffffff;
+  --chrome-lo:#808080;
+  --chrome-dk:#0a0a0a;
+  --title:#7a1630;         /* barra de título: vino Debug */
+  --title-2:#c2264b;
+  --paper:#ffffff;
+  --ink:#1b1b1b;
+  --muted:#5c5c5c;
+  --lady:#d6213a;          /* rojo mariquita */
+  --folder:#f4cf5d;
+  --folder-dk:#c9a133;
+  --font-pixel:"Silkscreen", "Courier New", monospace;
+  --font-body:"IBM Plex Mono", "Courier New", monospace;
+  /* Imagen de fondo: pon tu PNG en la misma carpeta con este nombre (o cambia el nombre aquí) */
+  --wallpaper: url("img/fondo-memoria.png");
+}
+html,body{height:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--font-body);font-size:13px;overflow:hidden}
+#desktop{
+  position:fixed;inset:0;
+  background-color:var(--desk);
+  background-image:var(--wallpaper), radial-gradient(circle at 75% 30%, #3fa596 0, transparent 55%), radial-gradient(circle at 20% 90%, #1f6f66 0, transparent 50%);
+  background-size:auto 90%, cover, cover;background-repeat:no-repeat;background-position:right bottom, center, center;
+  padding-top:env(safe-area-inset-top,0px);
+}
+/* ---------- iconos del escritorio ---------- */
+#icons{
+  position:absolute;
+  top:calc(14px + env(safe-area-inset-top,0px));
+  left:max(12px, env(safe-area-inset-left,0px));
+  bottom:calc(52px + env(safe-area-inset-bottom,0px));
+  display:grid;grid-auto-flow:column;grid-template-rows:repeat(auto-fill, 92px);
+  gap:4px 10px;align-content:start;
+}
+.icon{
+  width:84px;display:flex;flex-direction:column;align-items:center;gap:4px;
+  background:none;border:0;padding:4px 2px;cursor:pointer;color:#fff;font:inherit;
+}
+.icon span{
+  font-size:11px;line-height:1.25;text-align:center;padding:1px 3px;
+  text-shadow:1px 1px 0 #000;
+}
+.icon:focus-visible span,.icon.sel span{background:#000080;outline:1px dotted #fff;text-shadow:none}
+.icon:focus-visible{outline:none}
+.icon svg{width:44px;height:38px;filter:drop-shadow(1px 2px 0 rgba(0,0,0,.35))}
+
+/* ---------- ventanas ---------- */
+.win{
+  position:absolute;display:flex;flex-direction:column;
+  background:var(--chrome);
+  border:2px solid;border-color:var(--chrome-hi) var(--chrome-dk) var(--chrome-dk) var(--chrome-hi);
+  box-shadow:inset -1px -1px 0 var(--chrome-lo), inset 1px 1px 0 #dfdfdf;
+  padding:3px;min-width:260px;max-width:calc(100vw - 24px);
+}
+.win.inactive .bar{background:linear-gradient(90deg,#808080,#b5b5b5)}
+.bar{
+  display:flex;align-items:center;gap:6px;height:22px;padding:0 3px 0 6px;
+  background:linear-gradient(90deg,var(--title),var(--title-2));color:#fff;
+  cursor:grab;user-select:none;touch-action:none;
+}
+.bar:active{cursor:grabbing}
+.bar b{font-family:var(--font-pixel);font-weight:400;font-size:11px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{
+  width:18px;height:16px;display:grid;place-items:center;padding:0;
+  background:var(--chrome);color:#000;font:700 11px/1 var(--font-body);cursor:pointer;
+  border:1px solid;border-color:var(--chrome-hi) var(--chrome-dk) var(--chrome-dk) var(--chrome-hi);
+  box-shadow:inset -1px -1px 0 var(--chrome-lo);
+}
+.btn:active{border-color:var(--chrome-dk) var(--chrome-hi) var(--chrome-hi) var(--chrome-dk);box-shadow:inset 1px 1px 0 var(--chrome-lo)}
+.menu{display:flex;gap:14px;padding:3px 6px;font-size:12px}
+.menu u{text-decoration:underline}
+.body{
+  background:var(--paper);overflow:auto;flex:1;
+  border:2px solid;border-color:var(--chrome-lo) var(--chrome-hi) var(--chrome-hi) var(--chrome-lo);
+  padding:18px 20px 22px;
+}
+.status{font-size:11px;padding:3px 6px 1px;display:flex;justify-content:space-between;gap:8px}
+.status span{border:1px solid;border-color:var(--chrome-lo) var(--chrome-hi) var(--chrome-hi) var(--chrome-lo);padding:1px 6px;flex:1}
+.status span:last-child{flex:0 0 auto}
+
+/* contenido de las ventanas (estilo "projects + work") */
+.body h1{font-family:var(--font-body);font-weight:400;font-size:22px;margin:0 0 4px;letter-spacing:-.01em;text-wrap:balance}
+.body .kicker{font-family:var(--font-pixel);font-size:10px;letter-spacing:.08em;color:var(--lady);margin:0 0 12px}
+.body p{line-height:1.6;margin:0 0 12px;max-width:62ch}
+.body ul,.body ol{margin:0 0 12px;padding-left:18px;line-height:1.6}
+.body a{color:#0000c8}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:6px}
+.card{
+  position:relative;aspect-ratio:16/10;border-radius:4px;overflow:hidden;max-width:100%;
+  display:flex;align-items:center;justify-content:center;
+  background:repeating-linear-gradient(135deg,#e9e9e9 0 10px,#f4f4f4 10px 20px);
+  color:var(--muted);font-size:11px;text-align:center;
+}
+.card i{
+  position:absolute;left:0;right:0;bottom:10px;text-align:center;font-style:normal;
+  color:#fff;text-decoration:underline;text-shadow:0 1px 3px #000;
+}
+.card.c1{background:linear-gradient(160deg,#7a1630,#2b8a7e)}
+.card.c2{background:linear-gradient(160deg,#2a2a5c,#d6213a)}
+.card.c3{background:linear-gradient(160deg,#265c55,#f4cf5d)}
+.card.c4{background:linear-gradient(160deg,#4c1d4f,#f08a5d)}
+.todo{display:inline-block;background:#fff6c7;border:1px dashed #c9a133;padding:2px 6px;font-size:11px;margin-bottom:12px}
+
+/* cifras */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0 14px}
+.stat{border:2px solid;border-color:var(--chrome-lo) var(--chrome-hi) var(--chrome-hi) var(--chrome-lo);padding:10px;background:#fafafa}
+.stat b{display:block;font-family:var(--font-pixel);font-weight:400;font-size:24px;color:var(--title);font-variant-numeric:tabular-nums}
+.stat small{color:var(--muted);line-height:1.4;display:block}
+.meter{height:10px;background:#e6e6e6;margin-top:6px;border:1px solid #bdbdbd}
+.meter div{height:100%;background:var(--lady)}
+
+/* terminal */
+.term .body{background:#000;color:#f4cf5d;border-color:var(--chrome-lo) var(--chrome-hi) var(--chrome-hi) var(--chrome-lo);font-size:12px}
+.term .body p{margin:0 0 4px;color:#d9d9d9}
+.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px 14px;margin-top:10px}
+
+/* equipo */
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.person{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.avatar{width:72px;height:72px;border-radius:50%;background:repeating-linear-gradient(135deg,#eee 0 6px,#f8f8f8 6px 12px);border:2px solid var(--title);display:grid;place-items:center;font-family:var(--font-pixel);color:var(--title)}
+.person small{color:var(--muted);line-height:1.35}
+.avatar{position:relative;overflow:hidden}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* ---------- barra de tareas ---------- */
+#taskbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:9999;
+  height:calc(36px + env(safe-area-inset-bottom,0px));
+  padding:3px max(4px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(4px,env(safe-area-inset-left,0px));
+  background:var(--chrome);border-top:2px solid var(--chrome-hi);
+  display:flex;align-items:flex-start;gap:4px;box-sizing:border-box;padding-top:3px;
+}
+.tb{
+  height:28px;display:flex;align-items:center;gap:6px;padding:0 8px;cursor:pointer;
+  background:var(--chrome);font:12px var(--font-body);color:#000;white-space:nowrap;
+  border:2px solid;border-color:var(--chrome-hi) var(--chrome-dk) var(--chrome-dk) var(--chrome-hi);
+}
+.tb.on{border-color:var(--chrome-dk) var(--chrome-hi) var(--chrome-hi) var(--chrome-dk);background:repeating-conic-gradient(#d8d8d8 0 25%,#c3c3c3 0 50%) 0 0/2px 2px;font-weight:600}
+.tb:focus-visible,.btn:focus-visible{outline:1px dotted #000;outline-offset:-4px}
+#start{font-weight:600}
+#lang{font-weight:400;padding:0 10px}
+#lang b{font-weight:700;color:var(--title)}
+#start svg{width:16px;height:16px}
+#tasks{display:flex;gap:4px;flex:1;min-width:0;overflow-x:auto}
+#tasks .tb{max-width:170px;overflow:hidden;text-overflow:ellipsis;flex-shrink:0}
+#clock{
+  height:28px;display:flex;align-items:center;gap:6px;padding:0 10px;font-size:12px;font-variant-numeric:tabular-nums;
+  border:1px solid;border-color:var(--chrome-lo) var(--chrome-hi) var(--chrome-hi) var(--chrome-lo);
+}
+
+/* mariquita que pasea por la barra de título activa */
+.lady{width:14px;height:14px;flex:0 0 auto}
+
+/* ---------- celular en vertical: íconos en cuadrícula y ventanas a pantalla completa ---------- */
+@media (max-width:640px){
+  #icons{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);grid-template-rows:none;grid-auto-rows:min-content;
+    right:max(12px,env(safe-area-inset-right,0px));justify-items:center;gap:14px 6px;overflow-y:auto;padding-bottom:8px}
+  .icon{width:96px}
+  .icon span{font-size:12px}
+  .win{left:6px!important;right:6px;width:auto!important;min-width:0;max-width:none;
+    top:calc(6px + env(safe-area-inset-top,0px))!important;
+    bottom:calc(42px + env(safe-area-inset-bottom,0px));height:auto!important;max-height:none}
+  .bar{height:28px}
+  .bar b{font-size:12px}
+  .btn{width:26px;height:22px;font-size:13px}
+  .menu{display:none}
+  .body{font-size:14px}
+  #tasks .tb span{display:none}
+  .solo-pc{display:none}
+}
+@media (prefers-reduced-motion:no-preference){
+  .win.opening{animation:pop .16s steps(4)}
+  @keyframes pop{from{transform:scale(.6);opacity:.2}to{transform:none;opacity:1}}
+}

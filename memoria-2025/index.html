@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Memoria 2025 - Debug Colectiva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&family=IBM+Plex+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="desktop">
+  <div id="icons"></div>
+</div>
+
+<div id="taskbar">
+  <button class="tb" id="start" type="button" aria-label="Inicio: abrir bienvenida">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="9" r="6" fill="#d6213a"/><path d="M8 3v12" stroke="#000" stroke-width="1"/><circle cx="8" cy="3.5" r="2.4" fill="#000"/><circle cx="5.5" cy="8" r="1.2" fill="#000"/><circle cx="10.5" cy="8" r="1.2" fill="#000"/><circle cx="5.8" cy="11.8" r="1" fill="#000"/><circle cx="10.2" cy="11.8" r="1" fill="#000"/></svg>
+    <span id="start-label">Inicio</span>
+  </button>
+  <div id="tasks"></div>
+  <button class="tb" id="lang" type="button" aria-label="Cambiar idioma a inglés"><b>ES</b> | EN</button>
+  <div id="clock">2025</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
